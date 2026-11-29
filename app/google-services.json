@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "566297427101",
+    "project_id": "e-hub-8959d",
+    "storage_bucket": "e-hub-8959d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:566297427101:android:de3df47fda5daae5306874",
+        "android_client_info": {
+          "package_name": "com.example.e_hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwTMOr7Lgl8xduYpUq2pnd4F1Qk2B_sww"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
