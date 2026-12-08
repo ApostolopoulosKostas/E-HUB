@@ -27,8 +27,8 @@ android {
         applicationId = "com.example.e_hub"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 9
+        versionName = "1.9"
 
         buildConfigField(
             "String",
