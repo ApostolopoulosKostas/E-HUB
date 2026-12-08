@@ -12,6 +12,7 @@ import io.github.jan.supabase.realtime.Realtime
 import io.github.jan.supabase.storage.Storage
 import io.github.jan.supabase.storage.storage
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.serialization.Serializable
 
 object SupabaseClient {
 
@@ -119,4 +120,13 @@ object SupabaseClient {
             }
         }
     }
+    //----SAVE THIS PHONES TOKEN AND THE DEPARMENT IT HAS OPEN
+    suspend fun saveDeviceToken (token :String,department:String?){
+        client.from("device_tokens").upsert(DeviceToken(token,department))
+    }
+    @Serializable
+    data class DeviceToken(
+        val token: String,
+        val department:String?
+    )
 }

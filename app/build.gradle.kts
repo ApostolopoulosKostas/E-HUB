@@ -2,6 +2,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.google.services)
 }
 
 
@@ -75,5 +76,7 @@ dependencies {
     implementation(libs.supabase.storage)
     implementation(libs.supabase.realtime)
     implementation("com.google.code.gson:gson:2.13.2")
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
 
 }
