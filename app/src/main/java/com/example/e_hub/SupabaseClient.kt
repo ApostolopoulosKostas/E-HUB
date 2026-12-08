@@ -121,6 +121,8 @@ object SupabaseClient {
         }
     }
     //----SAVE THIS PHONES TOKEN AND THE DEPARMENT IT HAS OPEN
+    //the department when the value is null (leaving a screen )it is still sends in SupaBase
+    // and clears the departments instead of being skipped
     suspend fun saveDeviceToken (token :String,department:String?){
         client.from("device_tokens").upsert(DeviceToken(token,department))
     }
