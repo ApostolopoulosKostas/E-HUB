@@ -13,6 +13,12 @@ import com.example.e_hub.departments.DepartmentsActivity
 import kotlinx.coroutines.launch
 import androidx.appcompat.app.AlertDialog
 import java.io.File
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import android.util.Log
+import androidx.core.content.ContextCompat
+import com.google.firebase.messaging.FirebaseMessaging
 
 
 class MainActivity : AppCompatActivity() {
@@ -37,9 +43,59 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+    // ----- NOTIFICATION PERMISSION POP-UP (ANDROID 13+) -----
+    private val notificationPermissionLauncher =
+        registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { granted ->
+            if (!granted) {
+                Toast.makeText(
+                    this,
+                    "Δεν θα λαμβάνεις ειδοποιήσεις για νέα αιτήματα.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+
+    // ----- PREPARE NOTIFICATIONS: CHANNEL, PERMISSION AND DEVICE TOKEN -----
+    private fun setupNotifications() {
+        EhubMessagingService.createChannel(this)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+
+        // THE MAIN SCREEN HAS NO DEPARTMENT OPEN, SO CLEAR THE SAVED ONE.
+        getSharedPreferences("ehub", MODE_PRIVATE)
+            .edit()
+            .remove("department")
+            .apply()
+
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            if (!task.isSuccessful) return@addOnCompleteListener
+
+            val token = task.result
+            Log.d("EHUB_TOKEN", token) // TEMPORARY: FOR TESTING, REMOVE LATER
+
+            lifecycleScope.launch {
+                try {
+                    SupabaseClient.saveDeviceToken(token, null)
+                } catch (e: Exception) {
+                    // IGNORED: IT IS SAVED AGAIN THE NEXT TIME THE APP OPENS
+                }
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        setupNotifications()
 
         // ----- CHECK THE SERVER FOR A NEWER APP VERSION -----
         lifecycleScope.launch {

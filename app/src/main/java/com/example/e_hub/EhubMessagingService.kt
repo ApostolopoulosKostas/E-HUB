@@ -16,6 +16,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
+
+//RUNS IN THE BACKROUND WITHOUT A SCREEN
 class EhubMessagingService : FirebaseMessagingService(){
     companion object{
         const val CHANNEL_ID ="new_requests"
@@ -24,7 +26,7 @@ class EhubMessagingService : FirebaseMessagingService(){
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val channel = NotificationChannel(
                     CHANNEL_ID,
-                    "Νέα αιτήματα",
+                    "Νέα αιτήματα",// THE EMPLOYEE SEES IT IN THE SETTINGS
                     NotificationManager.IMPORTANCE_HIGH
                 )
                 context.getSystemService(NotificationManager::class.java)
