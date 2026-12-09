@@ -16,6 +16,7 @@ import com.example.e_hub.R
 import com.example.e_hub.SupabaseClient
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.e_hub.DepartmentTracker
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -25,6 +26,8 @@ class WarehouseActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.warehouse)
+
+        DepartmentTracker.set(this, "Αποθήκη")
 
         val root = findViewById<View>(R.id.warehouseRootLayout)
 
@@ -238,5 +241,10 @@ class WarehouseActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+    override fun onDestroy() {
+        super.onDestroy()
+        // ONLY WHEN THE EMPLOYEE REALLY LEAVES THE SCREEN (NOT WHEN THE PHONE LOCKS OR ROTATES)
+        if (isFinishing) DepartmentTracker.clear(this)
     }
 }

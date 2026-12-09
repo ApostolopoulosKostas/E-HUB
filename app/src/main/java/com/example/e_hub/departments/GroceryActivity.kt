@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.e_hub.DepartmentTracker
 import com.example.e_hub.R
 import com.example.e_hub.SupabaseClient
 import kotlinx.coroutines.CancellationException
@@ -26,6 +27,8 @@ class GroceryActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.grocery)
+
+        DepartmentTracker.set(this, "Μανάβικο")
 
         val root = findViewById<View>(R.id.groceryRootLayout)
 
@@ -239,5 +242,10 @@ class GroceryActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+    override fun onDestroy() {
+        super.onDestroy()
+        // ONLY WHEN THE EMPLOYEE REALLY LEAVES THE SCREEN (NOT WHEN THE PHONE LOCKS OR ROTATES)
+        if (isFinishing) DepartmentTracker.clear(this)
     }
 }
